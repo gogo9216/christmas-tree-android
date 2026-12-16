@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>크리스마스 트리 꾸미기</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="scene"></div>
+
+<header id="top">
+  <div class="title">🎄 나의 크리스마스 트리</div>
+  <div class="topRight">
+    <button id="musicBtn" class="chip music" title="배경음악">🎵</button>
+    <div id="dday" class="chip"></div>
+  </div>
+</header>
+<div id="hint">아래에서 장식을 고르고 트리를 탭하세요 · 드래그로 회전 · 두 손가락으로 확대</div>
+
+<footer id="bottom">
+  <div id="palette"></div>
+  <div id="tools">
+    <button data-act="undo"   title="되돌리기"><span>↶</span><small>되돌리기</small></button>
+    <button data-act="erase"  title="지우개"><span>🧽</span><small>지우개</small></button>
+    <button data-act="lights" title="전구"><span>💡</span><small>전구</small></button>
+    <button data-act="daynight" title="밤/낮"><span>🌙</span><small>밤</small></button>
+    <button data-act="snow"   title="눈"><span>❄️</span><small>눈</small></button>
+    <button data-act="clear"  title="전체 삭제"><span>🗑️</span><small>전체삭제</small></button>
+    <button data-act="photo"  class="shutter" title="사진 찍기"><span>📷</span></button>
+  </div>
+</footer>
+
+<div id="flash"></div>
+<div id="toast"></div>
+
+<div id="photoModal" class="modal hidden">
+  <div class="card">
+    <img id="photoImg" alt="사진">
+    <div class="row">
+      <button id="photoSave" class="primary">💾 저장</button>
+      <button id="photoShare">📤 공유</button>
+      <button id="photoClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="lightSheet" class="sheet hidden">
+  <div class="panel">
+    <div class="sheetTitle">💡 전구 점등 패턴</div>
+    <div id="patternGrid"></div>
+    <div class="row">
+      <button id="lightPower">전구 끄기</button>
+      <button id="lightClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="musicSheet" class="sheet hidden">
+  <div class="panel">
+    <div class="sheetTitle">🎵 배경음악 · 캐롤</div>
+    <div id="songList"></div>
+    <div class="volRow"><span>🔈</span><input id="volume" type="range" min="0" max="100" value="70"><span>🔊</span></div>
+    <div class="row">
+      <button id="musicPlay" class="primary">▶ 재생</button>
+      <button id="musicNext">⏭ 다음 곡</button>
+      <button id="musicClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmModal" class="modal hidden">
+  <div class="card small">
+    <p id="confirmText"></p>
+    <div class="row">
+      <button id="confirmYes" class="primary">확인</button>
+      <button id="confirmNo">취소</button>
+    </div>
+  </div>
+</div>
+
+<div id="giftModal" class="modal hidden">
+  <div class="card gift">
+    <div class="giftTitle">🎄 Merry Christmas! 🎄</div>
+    <canvas id="couponCanvas" class="coupon" width="1024" height="440"></canvas>
+    <p id="giftMsg"></p>
+    <div class="row"><button id="couponUse" class="primary">🎟️ 쿠폰 사용하기</button><button id="giftClose">닫기</button></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
